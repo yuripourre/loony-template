@@ -56,7 +56,6 @@
     "include": [
         "src",
         "tests",
-        "*.config.ts",
-        "../loony-engine/packages/loony/src/xr/webxr-polyfill-shim.d.ts"
+        "*.config.ts"
     ]
 }

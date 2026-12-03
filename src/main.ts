@@ -1,4 +1,4 @@
-import { defineGame } from "@loony/loony";
+import { defineGame } from "@loony/core";
 import { DEFAULT_WEB_MODE, GAME_TITLE, SCREENS, isStartMode, type StartMode } from "./game.config";
 
 /**

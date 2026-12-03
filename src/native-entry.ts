@@ -1,7 +1,7 @@
 // Babylon Native entry point (desktop app and Meta Quest APK), bundled into one script by
 // `pnpm build:native`. This polyfill must stay the first import: see its header for why.
-import "@loony/loony/xr/nativeEventTargetPolyfill";
-import { bootNativeGame } from "@loony/loony/core/bootNativeGame";
+import "@loony/core/xr/nativeEventTargetPolyfill";
+import { bootNativeGame } from "@loony/core/core/bootNativeGame";
 import { DEFAULT_NATIVE_MODE, SCREENS, isStartMode } from "./game.config";
 
 declare const __LOONY_START_MODE__: string | undefined;

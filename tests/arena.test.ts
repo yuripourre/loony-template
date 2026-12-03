@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { NullEngine } from "@babylonjs/core/Engines/nullEngine";
 import { Scene } from "@babylonjs/core/scene";
-import { hasSceneActorType } from "@loony/loony/scene/sceneActorRegistry";
-import { registerFpsCoreActors } from "@loony/loony-gameplay-fps";
+import { hasSceneActorType } from "@loony/core/scene/sceneActorRegistry";
+import { registerFpsCoreActors } from "@loony/gameplay-fps";
 import { ARENA_SIZE, buildArenaGeometry, createArenaWorld } from "../src/levels/arena";
 
 describe("arena level", () => {

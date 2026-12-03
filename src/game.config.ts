@@ -2,7 +2,7 @@
  * The game's top-level settings. Start here: rename the game (package.json `loony.title`), add
  * your own screens to {@link SCREENS}, and pick which one each platform starts on.
  */
-import type { Screen } from "@loony/loony/screen";
+import type { Screen } from "@loony/core/screen";
 import pkg from "../package.json";
 
 /** Set in package.json (`loony.title`), which the native builds also use for the window title. */

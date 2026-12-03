@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { defineConfig, mergeConfig } from "vite";
-import { createNativeBundleConfig } from "@loony/loony/vite/config";
+import { createNativeBundleConfig } from "@loony/core/vite/config";
 
 // One-file bundle for the Babylon Native hosts (desktop app and Meta Quest APK).
 // LOONY_START_MODE picks the screen the app boots into (see DEFAULT_NATIVE_MODE in src/game.config.ts).

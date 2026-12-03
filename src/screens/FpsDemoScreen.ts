@@ -1,4 +1,4 @@
-import { FpsGameScreen, registerFpsCoreActors } from "@loony/loony-gameplay-fps";
+import { FpsGameScreen, registerFpsCoreActors } from "@loony/gameplay-fps";
 import { buildArenaGeometry, createArenaWorld } from "../levels/arena";
 
 // Makes the FPS actor types (fpsEnemy, fpsCollectible, fpsDoor, fpsTeleporter, ...) available

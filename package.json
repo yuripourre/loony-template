@@ -32,7 +32,6 @@
         "node": ">=22"
     },
     "scripts": {
-        "preinstall": "node scripts/check-engine.mjs",
         "dev": "vite",
         "build:web": "vite build",
         "preview": "vite preview",
@@ -47,7 +46,8 @@
         "deploy:itch:web": "node scripts/deploy-itch.mjs --web",
         "deploy:itch:desktop": "node scripts/deploy-itch.mjs --windows --linux",
         "deploy:steam": "node scripts/deploy-steam.mjs",
-        "deploy:steam:build": "node scripts/deploy-steam.mjs --build"
+        "deploy:steam:build": "node scripts/deploy-steam.mjs --build",
+        "vendor:engine": "node scripts/vendor-engine.mjs"
     },
     "dependencies": {
         "@babylonjs/core": "^9.35.0",
@@ -55,12 +55,14 @@
         "@babylonjs/havok": "1.3.14",
         "@babylonjs/loaders": "^9.35.0",
         "@babylonjs/materials": "^9.35.0",
-        "@loony/loony": "link:../loony-engine/packages/loony",
-        "@loony/loony-gamepad-input": "link:../loony-engine/packages/loony-gamepad-input",
-        "@loony/loony-gameplay": "link:../loony-engine/packages/loony-gameplay",
-        "@loony/loony-gameplay-ai": "link:../loony-engine/packages/loony-gameplay-ai",
-        "@loony/loony-gameplay-fps": "link:../loony-engine/packages/loony-gameplay-fps",
-        "@loony/loony-looks": "link:../loony-engine/packages/loony-looks"
+        "@loony/core": "file:vendor/engine/loony-core-0.0.1.tgz",
+        "@loony/ar": "file:vendor/engine/loony-ar-1.0.0.tgz",
+        "@loony/gamepad-input": "file:vendor/engine/loony-gamepad-input-1.0.0.tgz",
+        "@loony/gameplay": "file:vendor/engine/loony-gameplay-0.0.1.tgz",
+        "@loony/gameplay-ai": "file:vendor/engine/loony-gameplay-ai-0.0.1.tgz",
+        "@loony/gameplay-fps": "file:vendor/engine/loony-gameplay-fps-0.0.1.tgz",
+        "@loony/net-p2p": "file:vendor/engine/loony-net-p2p-1.0.0.tgz",
+        "@open-loader/format-effekseer": "file:vendor/engine/open-loader-format-effekseer-1.0.0.tgz"
     },
     "devDependencies": {
         "@types/node": "^22.20.0",
@@ -76,7 +78,15 @@
             "@babylonjs/gui": "9.35.0",
             "@babylonjs/loaders": "9.35.0",
             "@babylonjs/materials": "9.35.0",
-            "typescript": "6.0.3"
+            "typescript": "6.0.3",
+            "@loony/core": "file:vendor/engine/loony-core-0.0.1.tgz",
+            "@loony/ar": "file:vendor/engine/loony-ar-1.0.0.tgz",
+            "@loony/gamepad-input": "file:vendor/engine/loony-gamepad-input-1.0.0.tgz",
+            "@loony/gameplay": "file:vendor/engine/loony-gameplay-0.0.1.tgz",
+            "@loony/gameplay-ai": "file:vendor/engine/loony-gameplay-ai-0.0.1.tgz",
+            "@loony/gameplay-fps": "file:vendor/engine/loony-gameplay-fps-0.0.1.tgz",
+            "@loony/net-p2p": "file:vendor/engine/loony-net-p2p-1.0.0.tgz",
+            "@open-loader/format-effekseer": "file:vendor/engine/open-loader-format-effekseer-1.0.0.tgz"
         },
         "onlyBuiltDependencies": [
             "esbuild"

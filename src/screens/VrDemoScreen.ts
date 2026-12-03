@@ -12,9 +12,9 @@ import type { Mesh } from "@babylonjs/core/Meshes/mesh";
 import type { Scene } from "@babylonjs/core/scene";
 import { AdvancedDynamicTexture } from "@babylonjs/gui/2D/advancedDynamicTexture";
 import { TextBlock } from "@babylonjs/gui/2D/controls/textBlock";
-import type { App } from "@loony/loony/app";
-import { InitialConfig, Screen } from "@loony/loony/screen";
-import type { WebXRInputHandler } from "@loony/loony/input/webXRInputHandler";
+import type { App } from "@loony/core/app";
+import { InitialConfig, Screen } from "@loony/core/screen";
+import type { WebXRInputHandler } from "@loony/core/input/webXRInputHandler";
 import { GrabController, type HandSide } from "../vr/grabController";
 
 /** Room size in metres. */

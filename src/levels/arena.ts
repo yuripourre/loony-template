@@ -5,8 +5,8 @@ import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder";
 import type { Mesh } from "@babylonjs/core/Meshes/mesh";
 import type { Scene } from "@babylonjs/core/scene";
-import type { SceneActorEntry } from "@loony/loony/scene/sceneFile";
-import type { WorldSceneRuntime } from "@loony/loony/scene/worldTypes";
+import type { SceneActorEntry } from "@loony/core/scene/sceneFile";
+import type { WorldSceneRuntime } from "@loony/core/scene/worldTypes";
 
 /**
  * The FPS demo level, written as code: a walled arena with cover, three enemies and pickups.

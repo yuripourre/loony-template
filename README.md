@@ -69,12 +69,12 @@ set `app.inputHandler = this` to receive trigger, grip and thumbstick events (se
 Register teleport floors with `app.xr.teleportation.addFloorMesh(mesh)` in `initXR()`.
 
 **Your own actor types:** `registerSceneActorType("myType", (entry) => new MyActor(...), schema)`
-from `@loony/loony/scene/sceneActorRegistry`, then use `"myType"` in a level's `sceneActors`.
+from `@loony/core/scene/sceneActorRegistry`, then use `"myType"` in a level's `sceneActors`.
 
 **More engine features** (all in `../loony-engine/packages`): gameplay components
-(`@loony/loony-gameplay`: health, inventory, weapons, HUD…), AI (`@loony/loony-gameplay-ai`: state
-machines, behavior trees, GOAP, steering), visual looks (`@loony/loony-looks`), gamepad input
-(`@loony/loony-gamepad-input`), multiplayer (`@loony/loony-net-p2p`).
+(`@loony/gameplay`: health, inventory, weapons, HUD…), AI (`@loony/gameplay-ai`: state
+machines, behavior trees, GOAP, steering), visual looks (`@loony/looks`), gamepad input
+(`@loony/gamepad-input`), multiplayer (`@loony/net-p2p`).
 
 **Rename the game:** `loony.title`, `loony.appId` and `loony.executableName` in `package.json`, and
 the `<title>` in `index.html`.
