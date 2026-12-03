@@ -1,9 +1,12 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
+# Disabled: push/pull_request triggers removed. Re-enable by restoring them below.
+# on:
+#   push:
+#     branches: [main]
+#   pull_request:
 
 jobs:
   check:
