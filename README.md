@@ -2,8 +2,11 @@
 
 A starter project for first-person and VR games on the **loony engine**. It runs in the browser
 (desktop, phone, and headset browsers such as Meta Quest Browser), as a desktop app, and as a
-native Meta Quest app. It comes with two playable demos:
+native Meta Quest app. It comes with three playable demos:
 
+- **Quest demo**: an outpost with two people who have work to offer: three quests with counts, an optional
+  objective, a fight and a choice of endings, with dialogue, a quest tracker and marker, a journal, a pause
+  menu, settings and saving. E to talk and pick up, J for the journal, Esc to pause.
 - **FPS demo**: a walled arena with cover, enemies that chase and attack, ammo and health pickups,
   a HUD, damage feedback and respawning. WASD to move, mouse to look, click to shoot, Space to jump.
 - **VR demo**: a room with objects to pick up, teleport locomotion and a floating instruction
@@ -28,7 +31,7 @@ pnpm dev
 ```
 
 You need Node.js 22+ and pnpm 10 (`corepack enable` sets it up). Open the printed URL and pick a demo.
-Add `?mode=fps` or `?mode=vr` to the URL to skip the menu.
+Add `?mode=quest`, `?mode=fps` or `?mode=vr` to the URL to skip the menu.
 
 **Try VR:** open the dev server from a headset browser on the same network (`pnpm dev --host`;
 WebXR needs HTTPS or `localhost`, so on Quest use `adb reverse tcp:5173 tcp:5173` and open
@@ -42,8 +45,11 @@ src/
   native-entry.ts         desktop-app and Quest entry (Babylon Native)
   game.config.ts          game title, the screens the game can start on, default per platform
   screens/
+    QuestDemoScreen.ts    the quest demo (extends StoryScreen)
     FpsDemoScreen.ts      the FPS demo (extends FpsGameScreen)
     VrDemoScreen.ts       the VR demo (a Screen that handles controller input)
+  story/outpost.ts        the quest demo's story: people, things and quests, as data
+  levels/outpost.ts       the quest demo's level
   levels/arena.ts         the FPS level: gameplay data + meshes
   vr/grabController.ts    pick-up-and-drop for VR hands
 public/                   files served as-is (models, sounds, textures, fonts)
@@ -64,6 +70,13 @@ spawn points, scene settings and `sceneActors` such as `fpsEnemy`, `fpsCollectib
 model there with `SceneLoader.ImportMeshAsync` (glTF loaders: `import "@babylonjs/loaders/glTF"`).
 Tune feel with the config numbers (speed, gravity, jump, head bob, weapon damage and cooldown).
 
+**Quests and stories:** extend `StoryScreen` (see `QuestDemoScreen`) and write the story as data, as
+`src/story/outpost.ts` does: people and what they say, things to pick up, and quests whose objectives
+count events in the game. The title card, dialogue, quest tracker, journal, pause menu, settings and
+versioned saves come with it. To add a quest, add an entry to `QUESTS`; `tests/outpost.test.ts` shows
+how to play one through in a test. A thing with `once` takes the mesh of the same name with it. The
+built-in UI is keyboard and mouse, and is not drawn inside a headset.
+
 **VR games:** extend `Screen`, return `InitialConfig.vrGame({...})` from `initialConfig()`, and
 set `app.inputHandler = this` to receive trigger, grip and thumbstick events (see `VrDemoScreen`).
 Register teleport floors with `app.xr.teleportation.addFloorMesh(mesh)` in `initXR()`.
@@ -73,7 +86,7 @@ from `@loony/core/scene/sceneActorRegistry`, then use `"myType"` in a level's `s
 
 **More engine features** (all in `../loony-engine/packages`): gameplay components
 (`@loony/gameplay`: health, inventory, weapons, HUD…), AI (`@loony/gameplay-ai`: state
-machines, behavior trees, GOAP, steering), visual looks (`@loony/looks`), gamepad input
+machines, behavior trees, GOAP, steering), quests without the rest (`@loony/gameplay-mission`), visual looks (`@loony/looks`), gamepad input
 (`@loony/gamepad-input`), multiplayer (`@loony/net-p2p`).
 
 **Rename the game:** `loony.title`, `loony.appId` and `loony.executableName` in `package.json`, and

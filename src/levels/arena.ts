@@ -33,7 +33,7 @@ const COVER: ReadonlyArray<readonly [number, number, number, number, number]> = 
 ];
 
 /** Builds a scene-actor entry at a ground position. `transform` is [pos, quaternion, scale]. */
-function actorAt(id: string, type: string, x: number, y: number, z: number, properties: Record<string, unknown>): SceneActorEntry {
+export function actorAt(id: string, type: string, x: number, y: number, z: number, properties: Record<string, unknown>): SceneActorEntry {
     return { id, type, name: id, transform: [x, y, z, 0, 0, 0, 1, 1, 1, 1], properties };
 }
 
@@ -63,14 +63,14 @@ export function createArenaWorld(): WorldSceneRuntime {
     };
 }
 
-function material(scene: Scene, name: string, color: Color3): StandardMaterial {
+export function material(scene: Scene, name: string, color: Color3): StandardMaterial {
     const mat = new StandardMaterial(name, scene);
     mat.diffuseColor = color;
     mat.specularColor = new Color3(0.05, 0.05, 0.05);
     return mat;
 }
 
-function solidBox(scene: Scene, name: string, size: Vector3, position: Vector3, mat: StandardMaterial): Mesh {
+export function solidBox(scene: Scene, name: string, size: Vector3, position: Vector3, mat: StandardMaterial): Mesh {
     const box = CreateBox(name, { width: size.x, height: size.y, depth: size.z }, scene);
     box.position.copyFrom(position);
     box.material = mat;

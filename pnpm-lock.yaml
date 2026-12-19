@@ -13,9 +13,12 @@ overrides:
   '@loony/core': file:vendor/engine/loony-core-0.0.1.tgz
   '@loony/ar': file:vendor/engine/loony-ar-1.0.0.tgz
   '@loony/gamepad-input': file:vendor/engine/loony-gamepad-input-1.0.0.tgz
+  '@loony/game-kit': file:vendor/engine/loony-game-kit-0.0.1.tgz
   '@loony/gameplay': file:vendor/engine/loony-gameplay-0.0.1.tgz
   '@loony/gameplay-ai': file:vendor/engine/loony-gameplay-ai-0.0.1.tgz
+  '@loony/gameplay-dialog': file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz
   '@loony/gameplay-fps': file:vendor/engine/loony-gameplay-fps-0.0.1.tgz
+  '@loony/gameplay-mission': file:vendor/engine/loony-gameplay-mission-0.0.1.tgz
   '@loony/net-p2p': file:vendor/engine/loony-net-p2p-1.0.0.tgz
   '@open-loader/format-effekseer': file:vendor/engine/open-loader-format-effekseer-1.0.0.tgz
 
@@ -44,6 +47,9 @@ importers:
       '@loony/core':
         specifier: file:vendor/engine/loony-core-0.0.1.tgz
         version: file:vendor/engine/loony-core-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
+      '@loony/game-kit':
+        specifier: file:vendor/engine/loony-game-kit-0.0.1.tgz
+        version: file:vendor/engine/loony-game-kit-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
       '@loony/gamepad-input':
         specifier: file:vendor/engine/loony-gamepad-input-1.0.0.tgz
         version: file:vendor/engine/loony-gamepad-input-1.0.0.tgz
@@ -53,9 +59,15 @@ importers:
       '@loony/gameplay-ai':
         specifier: file:vendor/engine/loony-gameplay-ai-0.0.1.tgz
         version: file:vendor/engine/loony-gameplay-ai-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
+      '@loony/gameplay-dialog':
+        specifier: file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz
+        version: file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz
       '@loony/gameplay-fps':
         specifier: file:vendor/engine/loony-gameplay-fps-0.0.1.tgz
         version: file:vendor/engine/loony-gameplay-fps-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
+      '@loony/gameplay-mission':
+        specifier: file:vendor/engine/loony-gameplay-mission-0.0.1.tgz
+        version: file:vendor/engine/loony-gameplay-mission-0.0.1.tgz
       '@loony/net-p2p':
         specifier: file:vendor/engine/loony-net-p2p-1.0.0.tgz
         version: file:vendor/engine/loony-net-p2p-1.0.0.tgz
@@ -293,6 +305,13 @@ packages:
       '@babylonjs/loaders': 9.35.0
       '@babylonjs/materials': 9.35.0
 
+  '@loony/game-kit@file:vendor/engine/loony-game-kit-0.0.1.tgz':
+    resolution: {integrity: sha512-2UprWCEuVGn+zKlkqsoohB9uYNhfN7lgUQtid0fGMHAW3gttvK6lZ45IycEI/rsX396/frvXj0yBz4ugbwEc4g==, tarball: file:vendor/engine/loony-game-kit-0.0.1.tgz}
+    version: 0.0.1
+    peerDependencies:
+      '@babylonjs/core': 9.35.0
+      '@babylonjs/gui': 9.35.0
+
   '@loony/gamepad-input@file:vendor/engine/loony-gamepad-input-1.0.0.tgz':
     resolution: {integrity: sha512-z1xpEQAmDRWw7cjkEuLLhtW7e/afcRsYj7PwLbeWxvFn1NsHbtn9WzyViNhhTqHEKyd+C8FWPPVA/6B2pNi1pg==, tarball: file:vendor/engine/loony-gamepad-input-1.0.0.tgz}
     version: 1.0.0
@@ -303,12 +322,20 @@ packages:
     peerDependencies:
       '@babylonjs/core': 9.35.0
 
+  '@loony/gameplay-dialog@file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz':
+    resolution: {integrity: sha512-kjNGa6d/3LgHwatoM8ePtSJBCjziQLAnakrzyniDA/vf5ZfB16B5KnlkLST5h7h24gF6rxKXEyCbceUJ5j7/og==, tarball: file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz}
+    version: 0.0.1
+
   '@loony/gameplay-fps@file:vendor/engine/loony-gameplay-fps-0.0.1.tgz':
-    resolution: {integrity: sha512-LvxiJt+2ZNxTRAuqjloV7Fpoy48y9G1wOUF8b+P42xaMpB9q+vJF4vRZsMG6RvJrfK838n8Y7YS0n7FF9F2mIA==, tarball: file:vendor/engine/loony-gameplay-fps-0.0.1.tgz}
+    resolution: {integrity: sha512-07rTVkCH8hhqqkW0AyQpmX1hk48DVja/QhS4y7Le0URAIeCvfIdwPphVJQtztkP/5pBRG/JzmPuAd1zq6oHB+A==, tarball: file:vendor/engine/loony-gameplay-fps-0.0.1.tgz}
     version: 0.0.1
     peerDependencies:
       '@babylonjs/core': 9.35.0
       '@babylonjs/gui': 9.35.0
+
+  '@loony/gameplay-mission@file:vendor/engine/loony-gameplay-mission-0.0.1.tgz':
+    resolution: {integrity: sha512-a8sp0fczMflwNo2ZvWBfV1A1DPhpzplNE/r0Zrn84dsrTiBlV4BIquBMapNhFAZyK2LusITNgc2xfgQxkrIgWQ==, tarball: file:vendor/engine/loony-gameplay-mission-0.0.1.tgz}
+    version: 0.0.1
 
   '@loony/gameplay@file:vendor/engine/loony-gameplay-0.0.1.tgz':
     resolution: {integrity: sha512-0qbNfS81U1cQxi9gaInz3IG/OOJzFyQeatd9RaqO2ejoN6OIic3HrmWsizYaszozNxx1MMc0KOvGHMLxXBac2Q==, tarball: file:vendor/engine/loony-gameplay-0.0.1.tgz}
@@ -966,6 +993,22 @@ snapshots:
       - onnxruntime-web
       - react
 
+  '@loony/game-kit@file:vendor/engine/loony-game-kit-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))':
+    dependencies:
+      '@babylonjs/core': 9.35.0
+      '@babylonjs/gui': 9.35.0(@babylonjs/core@9.35.0)
+      '@loony/core': file:vendor/engine/loony-core-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
+      '@loony/gameplay-dialog': file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz
+      '@loony/gameplay-fps': file:vendor/engine/loony-gameplay-fps-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))
+      '@loony/gameplay-mission': file:vendor/engine/loony-gameplay-mission-0.0.1.tgz
+    transitivePeerDependencies:
+      - '@babylonjs/havok'
+      - '@babylonjs/loaders'
+      - '@babylonjs/materials'
+      - '@mediapipe/tasks-vision'
+      - onnxruntime-web
+      - react
+
   '@loony/gamepad-input@file:vendor/engine/loony-gamepad-input-1.0.0.tgz': {}
 
   '@loony/gameplay-ai@file:vendor/engine/loony-gameplay-ai-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))':
@@ -981,6 +1024,8 @@ snapshots:
       - onnxruntime-web
       - react
 
+  '@loony/gameplay-dialog@file:vendor/engine/loony-gameplay-dialog-0.0.1.tgz': {}
+
   '@loony/gameplay-fps@file:vendor/engine/loony-gameplay-fps-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))':
     dependencies:
       '@babylonjs/core': 9.35.0
@@ -994,6 +1039,8 @@ snapshots:
       - '@mediapipe/tasks-vision'
       - onnxruntime-web
       - react
+
+  '@loony/gameplay-mission@file:vendor/engine/loony-gameplay-mission-0.0.1.tgz': {}
 
   '@loony/gameplay@file:vendor/engine/loony-gameplay-0.0.1.tgz(@babylonjs/core@9.35.0)(@babylonjs/gui@9.35.0(@babylonjs/core@9.35.0))(@babylonjs/havok@1.3.14)(@babylonjs/loaders@9.35.0(@babylonjs/core@9.35.0)(babylonjs-gltf2interface@9.35.0))(@babylonjs/materials@9.35.0(@babylonjs/core@9.35.0))':
     dependencies:

@@ -11,6 +11,7 @@ export const GAME_TITLE: string = pkg.loony.title;
 /** Every screen the game can start on. Lazy imports keep the first load small on the web. */
 export const SCREENS = {
     fps: async (): Promise<Screen> => new (await import("./screens/FpsDemoScreen")).FpsDemoScreen(),
+    quest: async (): Promise<Screen> => new (await import("./screens/QuestDemoScreen")).QuestDemoScreen(),
     vr: async (): Promise<Screen> => new (await import("./screens/VrDemoScreen")).VrDemoScreen(),
 } satisfies Record<string, () => Promise<Screen>>;
 
